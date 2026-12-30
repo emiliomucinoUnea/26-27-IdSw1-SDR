@@ -1,0 +1,29 @@
+@startuml
+skinparam {
+  linetype polyline
+}
+
+state TAREA_ABIERTA
+state editarTarea {
+  state PresentandoFormulario
+  state ValidandoDatos
+}
+state TAREA_ABIERTA_SALIDA
+
+[*] --> TAREA_ABIERTA
+TAREA_ABIERTA --> PresentandoFormulario : Docente solicita\neditar la tarea
+PresentandoFormulario --> ValidandoDatos : Docente solicita guardar
+ValidandoDatos -[#green]-> TAREA_ABIERTA_SALIDA : Sistema guarda los cambios
+ValidandoDatos -[#red]-> PresentandoFormulario : Datos no válidos\nSistema indica el error
+PresentandoFormulario -[#blue]-> TAREA_ABIERTA_SALIDA : Docente cancela\nno se guardan cambios
+
+note right of PresentandoFormulario
+  Sistema presenta editables:
+  - nombre
+  - modalidad
+  - tipo
+  - tiempo estimado
+  - importancia
+  - fecha límite (opcional)
+end note
+@enduml
