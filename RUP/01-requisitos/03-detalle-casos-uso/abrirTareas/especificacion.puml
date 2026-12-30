@@ -1,0 +1,34 @@
+@startuml
+skinparam {
+  linetype polyline
+}
+
+state INICIO_ABIERTO
+state abrirTareas {
+  state SolicitandoTareas
+  state PresentandoTareas
+}
+state TAREAS_ABIERTAS_SALIDA
+
+[*] --> INICIO_ABIERTO
+INICIO_ABIERTO --> SolicitandoTareas : Docente solicita\nabrir las tareas
+SolicitandoTareas -[#green]-> PresentandoTareas : Sistema obtiene las tareas
+PresentandoTareas -[#green]-> TAREAS_ABIERTAS_SALIDA
+
+note right of PresentandoTareas
+  Sistema presenta por cada tarea:
+  - nombre
+  - importancia
+  - fecha límite (si tiene)
+  - estado
+  Sistema permite solicitar:
+  - abrir una tarea
+  - crear una tarea
+end note
+
+note bottom of PresentandoTareas
+  Si no hay tareas:
+  - Sistema informa de que no existen
+  - Sistema permite crear una tarea
+end note
+@enduml
