@@ -1,0 +1,24 @@
+
+@startsalt confirmacion
+{+
+  <b>Archivar tarea
+  ..
+  ¿Archivar "Preparar examen"?
+  Subtareas afectadas:
+  * Redactar preguntas
+  La tarea se archiva, no se elimina
+  ..
+  {[Confirmar] | [Cancelar]}
+}
+@endsalt
+
+@startsalt bloqueo
+{+
+  <b>Archivar tarea
+  ..
+  <color:red>No se puede archivar la tarea
+  Motivo: (según regla del dominio)
+  ..
+  [Volver]
+}
+@endsalt
