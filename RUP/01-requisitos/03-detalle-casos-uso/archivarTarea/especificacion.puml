@@ -1,0 +1,26 @@
+@startuml
+skinparam {
+  linetype polyline
+}
+
+state TAREA_ABIERTA
+state archivarTarea {
+  state SolicitandoConfirmacion
+  state ArchivandoTarea
+}
+state TAREAS_ABIERTAS_SALIDA
+
+[*] --> TAREA_ABIERTA
+TAREA_ABIERTA --> SolicitandoConfirmacion : Docente solicita\narchivar la tarea
+SolicitandoConfirmacion -[#green]-> ArchivandoTarea : Docente confirma
+SolicitandoConfirmacion -[#blue]-> TAREA_ABIERTA : Docente cancela
+ArchivandoTarea -[#green]-> TAREAS_ABIERTAS_SALIDA : Sistema archiva la tarea
+ArchivandoTarea -[#red]-> TAREA_ABIERTA : No se puede archivar\nSistema indica el motivo
+
+note right of SolicitandoConfirmacion
+  Sistema presenta:
+  - nombre de la tarea
+  - subtareas afectadas
+  - aviso: se archiva, no se elimina
+end note
+@enduml
