@@ -1,0 +1,36 @@
+@startuml
+skinparam {
+  linetype polyline
+}
+
+state TAREAS_ABIERTAS
+state abrirTarea {
+  state SeleccionandoTarea
+  state PresentandoTarea
+}
+state TAREA_ABIERTA_SALIDA
+
+[*] --> TAREAS_ABIERTAS
+TAREAS_ABIERTAS --> SeleccionandoTarea : Docente selecciona\nuna tarea
+SeleccionandoTarea -[#green]-> PresentandoTarea : Sistema obtiene la tarea
+SeleccionandoTarea -[#red]-> TAREAS_ABIERTAS : La tarea ya no está disponible
+PresentandoTarea -[#green]-> TAREA_ABIERTA_SALIDA
+
+note right of PresentandoTarea
+  Sistema presenta:
+  - nombre
+  - modalidad
+  - tipo
+  - tiempo estimado
+  - importancia
+  - fecha límite (si tiene)
+  - estado
+  - subtareas
+  Sistema permite solicitar:
+  - editar
+  - planificar
+  - dividir
+  - completar
+  - archivar
+end note
+@enduml
