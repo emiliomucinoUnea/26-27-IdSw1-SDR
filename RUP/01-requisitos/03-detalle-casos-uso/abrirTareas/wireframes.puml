@@ -1,0 +1,22 @@
+@startsalt listado
+{+
+  <b>Tareas
+  ..
+  {#
+    Nombre | Importancia | Fecha límite | Estado | .
+    Preparar examen | Alta | 15/01/2027 | Planificada | [Abrir]
+    Revisar artículo | Media | -- | En curso | [Abrir]
+  }
+  ..
+  [Crear tarea]
+}
+@endsalt
+
+@startsalt vacio
+{+
+  <b>Tareas
+  ..
+  No hay tareas registradas
+  [Crear tarea]
+}
+@endsalt
